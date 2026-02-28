@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(to right,#d4fcf9,#96e6a1);
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+/* Pages */
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fade 1.5s ease-in-out;
+position:relative;
+z-index:2;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+font-weight:300;
+font-size:34px;
+margin-bottom:10px;
+}
+
+button{
+padding:12px 28px;
+font-size:17px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:12px;
+transition:0.3s;
+}
+
+#startBtn, #yesBtn{
+background:white;
+color:#6abf69;
+}
+
+#noBtn{
+background:#ffffff90;
+color:#6abf69;
+position:absolute;
+}
+
+img{
+width:250px;
+height:330px;
+object-fit:cover;
+border-radius:25px;
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+margin:20px;
+transition:opacity 1s ease-in-out;
+}
+
+.slide{
+display:none;
+opacity:0;
+}
+
+.slide.active{
+display:block;
+opacity:1;
+}
+
+/* Fireflies */
+.firefly{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 15px 5px rgba(255,255,255,0.8);
+animation:float 10s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) translateX(0);}
+100%{transform:translateY(-10vh) translateX(50px);}
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* Final Full Screen */
+#finalScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(to right,#a1c4fd,#c2e9fb);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:40px;
+font-weight:300;
+color:white;
+opacity:0;
+pointer-events:none;
+transition:opacity 2s ease-in-out;
+z-index:5;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- Firefly container -->
+<div id="fireflies"></div>
+
+<!-- Start Page -->
+<div class="page active" id="page1">
+<h1>Hey 🤍</h1>
+<p>I made something soft and special for you...</p>
+<button id="startBtn" onclick="startLove()">Start</button>
+</div>
+
+<!-- Main Page -->
+<div class="page" id="page2">
+<h1>Our Moments ✨</h1>
+
+<img src="photo1.jpg" class="slide active">
+<img src="photo2.jpg" class="slide">
+<img src="photo3.jpg" class="slide">
+<img src="photo4.jpg" class="slide">
+
+<h2 style="font-weight:300;">Will you be my forever? 🤍</h2>
+
+<button id="yesBtn" onclick="yesClicked()">Yes 🤍</button>
+<button id="noBtn" onmouseover="moveButton()">No</button>
+</div>
+
+<!-- Final Screen -->
+<div id="finalScreen">
+<div>She said Yes 🤍</div>
+<div style="font-size:20px;margin-top:15px;">Forever begins softly…</div>
+</div>
+
+<script>
+let slideIndex = 0;
+let slides = document.getElementsByClassName("slide");
+
+function startLove(){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.add("active");
+document.getElementById("bgMusic").play();
+startSlideshow();
+createFireflies();
+}
+
+function startSlideshow(){
+setInterval(function(){
+slides[slideIndex].classList.remove("active");
+slideIndex = (slideIndex + 1) % slides.length;
+slides[slideIndex].classList.add("active");
+},4000);
+}
+
+function yesClicked(){
+let final=document.getElementById("finalScreen");
+final.style.opacity="1";
+final.style.pointerEvents="auto";
+}
+
+function moveButton(){
+let btn = document.getElementById("noBtn");
+btn.style.top=Math.random()*window.innerHeight+"px";
+btn.style.left=Math.random()*window.innerWidth+"px";
+}
+
+function createFireflies(){
+for(let i=0;i<25;i++){
+let f=document.createElement("div");
+f.classList.add("firefly");
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(Math.random()*10+5)+"s";
+document.body.appendChild(f);
+}
+}
+</script>
+
+</body>
+</html>
